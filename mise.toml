@@ -5,3 +5,9 @@ run = "./scripts/sync-brewfile"
 [tasks."mason:update"]
 description = "Install and update the persisted Mason tool inventory"
 run = "nvim --headless '+MasonToolsUpdateSync' '+qa'"
+
+[tasks."nvim:plugupdate"]
+description = "Install and update the persisted Mason tool inventory"
+run = "nvim --headless '+lua vim.pack.update(nil, { force = true })' '+qa'"
+
+
