@@ -5,13 +5,9 @@
 .config/nvim/nvim-pack-lock.json
 
 {{ if ne (default "personal" .profile) "personal" -}}
-# OpenCode settings and helper are personal-only.
-{{ if get . "agentWorkflowNorms" | default false -}}
-.config/opencode/opencode.jsonc
+# The pro config and mode helper are personal-only. At work, opencode.jsonc
+# routes through OpenRouter and is always managed.
 .config/opencode/opencode.pro.jsonc
-{{ else -}}
-.config/opencode
-{{ end -}}
 .local/bin/opencode-mode
 
 # Claude is used differently at work; let that machine's settings drift freely
