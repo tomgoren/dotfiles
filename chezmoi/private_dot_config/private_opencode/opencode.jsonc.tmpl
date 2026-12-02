@@ -59,8 +59,12 @@
       }
     }
   },
-  "disabled_providers": ["opencode"],
-  "agent": {
+  "experimental": {
+    "policies": [
+      { "action": "provider.use", "resource": "opencode", "effect": "deny" }
+    ]
+  },
+  "agents": {
     "build": {
       "model": "openrouter/deepseek/deepseek-v4.1-flash",
       "steps": 50
@@ -89,30 +93,37 @@
       "description": "Quick prototyping and boilerplate with a low-cost model. Use for initial scaffolding, simple utilities, or first drafts before final implementation.",
       "mode": "subagent",
       "model": "openrouter/z-ai/glm-5.3-flash",
-      "permission": { "bash": "deny" },
+      "permissions": [
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ],
       "steps": 20
     },
     "review": {
       "description": "Reviews code with read-only access. Use for security audits, performance analysis, or an independent quality check.",
       "mode": "subagent",
       "model": "openrouter/moonshotai/kimi-k3",
-      "permission": { "edit": "deny", "bash": "deny" },
+      "permissions": [
+        { "action": "edit", "resource": "*", "effect": "deny" },
+        { "action": "shell", "resource": "*", "effect": "deny" }
+      ],
       "steps": 30
     }
   },
   "mcp": {
-    "linear": { "type": "remote", "url": "https://mcp.linear.app/mcp" },
-    "atlassian": { "type": "remote", "url": "https://mcp.atlassian.com/v1/mcp" },
-    "datadog": { "type": "remote", "url": "https://mcp.datadoghq.com/v1/mcp" },
-    "buildkite": { "type": "remote", "url": "https://mcp.buildkite.com/mcp" },
-    "greptile": { "type": "remote", "url": "https://api.greptile.com/mcp" },
-    "chromatic": { "type": "remote", "url": "https://mcp.chromatic.com/mcp" },
-    "pylon": { "type": "remote", "url": "https://mcp.usepylon.com" },
-    "sentry": { "type": "remote", "url": "https://mcp.sentry.dev/mcp" },
-    "dbt": { "type": "remote", "url": "https://gc525.us1.dbt.com/api/ai/v1/mcp" },
-    "retool-admin": { "type": "remote", "url": "https://admin.retool.dev/mcp" },
-    "stripe": { "type": "remote", "url": "https://mcp.stripe.com" },
-    "trunk": { "type": "remote", "url": "https://mcp.trunk.io/mcp" }
+    "servers": {
+      "linear": { "type": "remote", "url": "https://mcp.linear.app/mcp" },
+      "atlassian": { "type": "remote", "url": "https://mcp.atlassian.com/v1/mcp" },
+      "datadog": { "type": "remote", "url": "https://mcp.datadoghq.com/v1/mcp" },
+      "buildkite": { "type": "remote", "url": "https://mcp.buildkite.com/mcp" },
+      "greptile": { "type": "remote", "url": "https://api.greptile.com/mcp" },
+      "chromatic": { "type": "remote", "url": "https://mcp.chromatic.com/mcp" },
+      "pylon": { "type": "remote", "url": "https://mcp.usepylon.com" },
+      "sentry": { "type": "remote", "url": "https://mcp.sentry.dev/mcp" },
+      "dbt": { "type": "remote", "url": "https://gc525.us1.dbt.com/api/ai/v1/mcp" },
+      "retool-admin": { "type": "remote", "url": "https://admin.retool.dev/mcp" },
+      "stripe": { "type": "remote", "url": "https://mcp.stripe.com" },
+      "trunk": { "type": "remote", "url": "https://mcp.trunk.io/mcp" }
+    }
   }
 }
 {{ end -}}
