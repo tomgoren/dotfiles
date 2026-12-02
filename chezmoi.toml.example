@@ -11,3 +11,13 @@ email = "you@example.com"
 
 [data.secretEnvByProfile.personal]
 # EXAMPLE_TOKEN = "op://Private Vault/example item/credential"
+
+[data.gitIdentityByProfile.work]
+name = "Your Name"
+email = "you@example.com"
+
+[data.secretEnvByProfile.work]
+# OPENROUTER_TOKEN = "op://Employee/OpenRouter API key/credential"
+# A value starting with "sh:" runs as a command instead of `op read`, for a
+# secret that is not an item field:
+# NOTE_TOKEN = 'sh:op read "op://Vault/Item/notesPlain" | sed -n "s/^token:[[:space:]]*//p"'

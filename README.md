@@ -157,6 +157,12 @@ Use `opencode-mode` to switch which OpenCode config new shells use:
 
 The mode is stored in `~/.config/opencode/mode`. Open a new terminal after switching.
 
+The work profile's OpenCode config reads `OPENROUTER_TOKEN`,
+`SLACK_MCP_CLIENT_ID`, and `SLACK_MCP_CLIENT_SECRET` from the environment and
+declares all three under `data.secretEnvByProfile.work`. A value that starts
+with `sh:` runs as a command instead of `op read`, for a secret that is not an
+item field. Sign in to the OAuth MCP servers once with `opencode mcp auth`.
+
 Both profiles use GPT-6 Astra for coding, GPT-6.1 Sol for planning and review, and GPT-6 Luna for exploration and session maintenance.
 Pro uses GPT-6.1 Terra for general tasks and drafts, with medium and low reasoning effort respectively.
 Fallback uses Sol for general tasks and Luna for drafts. OpenCode's catalog does not yet list Terra (checked October 28, 2026).
