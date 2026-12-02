@@ -1,4 +1,11 @@
 vim.pack.add({
+ "https://www.github.com/nvim-lua/plenary.nvim",
+ "https://github.com/nvim-treesitter/nvim-treesitter",
+  {
+    src = "https://www.github.com/olimorris/codecompanion.nvim",
+    version = vim.version.range("^19.0.0")
+  } ,
+  { src = 'https://github.com/mrcjkb/rustaceanvim' },
   "https://github.com/catppuccin/nvim",
   "https://github.com/folke/tokyonight.nvim",
   "https://github.com/rebelot/kanagawa.nvim",
@@ -32,6 +39,14 @@ vim.opt.softtabstop = 2
 vim.opt.tabstop = 2
 vim.opt.splitright = true
 vim.opt.splitbelow = true
+
+require("codecompanion").setup({
+  interactions = {
+    chat = {
+      adapter = "opencode",
+    },
+  },
+})
 
 require("tokyonight").setup({
   style = "night",
