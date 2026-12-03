@@ -1,6 +1,6 @@
 theme = Catppuccin Mocha
 # font-family = "SauceCodePro NFM"
-font-family = "BlexMono Nerd Font Mono,BlexMono Nerd Font Mono Text"
+font-family = "OpenMono Nerd"
 font-size = 18
 window-inherit-font-size = true
 scrollback-limit = 100000000
