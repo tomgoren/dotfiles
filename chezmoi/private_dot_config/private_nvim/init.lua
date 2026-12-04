@@ -126,12 +126,40 @@ require("mini.indentscope").setup()
 
 require("mini.statusline").setup()
 
-local treesitter_parsers = { "hcl", "terraform" }
+local treesitter_parsers = { "hcl", "terraform", "yaml" }
 
 require("nvim-treesitter").setup()
 
 -- `.tfvars` files get their own filetype but share the terraform grammar
 vim.treesitter.language.register("terraform", "terraform-vars")
+
+-- Helm templates are Go-templated YAML. Give them their own filetype so yamlls
+-- (which only understands real YAML) never attaches and reports bogus errors on
+-- `{{ ... }}`. Only `templates/` is templated; values files stay `yaml`.
+vim.filetype.add({
+  pattern = {
+    [".*/templates/.*%.ya?ml"] = "helm",
+  },
+})
+
+-- Reuse the YAML grammar for treesitter features under the `helm` filetype.
+vim.treesitter.language.register("yaml", "helm")
+
+-- Highlighting comes from the legacy `syntax/yaml.vim`, selected through the
+-- `'syntax'` option, which defaults to the filetype. `helm` has no syntax file,
+-- so point it at the YAML one.
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = "helm",
+  callback = function(event)
+    -- Core's `syntaxset` autocmd resets 'syntax' to the filetype during this
+    -- same event, so set ours once it has run.
+    vim.schedule(function()
+      if vim.api.nvim_buf_is_valid(event.buf) then
+        vim.bo[event.buf].syntax = "yaml"
+      end
+    end)
+  end,
+})
 
 if #vim.api.nvim_list_uis() > 0 then
   -- No-op for parsers that are already installed
