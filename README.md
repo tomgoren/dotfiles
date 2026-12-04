@@ -15,6 +15,7 @@ This repo uses `chezmoi` as the distribution mechanism. The source state is in `
 - `~/.config/ghostty/config`
 - `~/.config/opencode/opencode.jsonc`
 - `~/.config/opencode/opencode.pro.jsonc`
+- `~/.config/opencode/cli.json`
 - `~/.local/bin/opencode-mode`
 - `~/.config/zsh/functions/extra_shell_functions.zsh`
 - `~/.config/zsh/git_identity.zsh` (generated from profile data)
@@ -124,6 +125,17 @@ Check it with `chezmoi verify ~/.agents/skills/gh-stack ~/.claude/skills/gh-stac
 Setting `agentWorkflowNorms = false` stops managing these files but does not delete previously deployed copies.
 To disable active instructions, remove those four files after changing the flag.
 The skill and Claude symlink also remain installed until removed.
+
+## OpenCode tabs
+
+`~/.config/opencode/cli.json` sets `tabs.mode` to `off`. Each new terminal starts one fresh
+session and no tab strip, and the previous run's tabs are not restored. Reach earlier work with
+`/sessions` (or `Ctrl+X` then `L`). This replaces the default `cwd` tab scope, which persists and
+restores a tab set per directory in `~/.local/state/opencode/latest/tui/tabs.json`.
+
+Set `tabs.mode` back to `auto` to restore the tab strip. A per-window scope that starts empty is
+proposed upstream in [anomalyco/opencode#61063](https://github.com/anomalyco/opencode/issues/61063)
+but is not available yet.
 
 ## Bootstrap
 
