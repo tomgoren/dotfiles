@@ -96,7 +96,7 @@ brew "mpdecimal"
 brew "mpg123"
 brew "msgpack"
 brew "ncurses"
-brew "neovim", args: ["HEAD"]
+brew "neovim"
 brew "nettle"
 brew "nmap"
 brew "node"
