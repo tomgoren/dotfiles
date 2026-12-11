@@ -1,5 +1,6 @@
 [tools]
 
+go = "1"
 python = "3"
 rust = { version = "stable", profile = "default", components = ["rust-src", "rust-analyzer"] }
 
