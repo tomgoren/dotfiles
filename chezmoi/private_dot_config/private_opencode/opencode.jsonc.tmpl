@@ -53,9 +53,9 @@
   "$schema": "https://opencode.ai/config.json",
   "model": "openrouter/deepseek/deepseek-v4.1-flash",
   "default_agent": "build",
-  "provider": {
+  "providers": {
     "openrouter": {
-      "options": {
+      "settings": {
         "apiKey": "{env:OPENROUTER_TOKEN}"
       }
     }
@@ -146,18 +146,18 @@
         "type": "remote",
         "url": "https://workspace-mcp.retool.dev/mcp",
         "oauth": {
-          "redirect_uri": "http://127.0.0.1:19876/callback",
-          "callback_port": 19876
+          "redirectUri": "http://127.0.0.1:19876/callback",
+          "callbackPort": 19876
         }
       },
       "slack": {
         "type": "remote",
         "url": "https://mcp.slack.com/mcp",
         "oauth": {
-          "client_id": "{env:SLACK_MCP_CLIENT_ID}",
-          "client_secret": "{env:SLACK_MCP_CLIENT_SECRET}",
-          "redirect_uri": "http://127.0.0.1:19876/mcp/oauth/callback",
-          "callback_port": 19876,
+          "clientId": "{env:SLACK_MCP_CLIENT_ID}",
+          "clientSecret": "{env:SLACK_MCP_CLIENT_SECRET}",
+          "redirectUri": "http://127.0.0.1:19876/mcp/oauth/callback",
+          "callbackPort": 19876,
           "scope": "search:read.public search:read.private search:read.mpim search:read.im search:read.files search:read.users files:read channels:history groups:history mpim:history im:history channels:read groups:read im:read mpim:read emoji:read users:read users:read.email canvases:read lists:read reactions:read"
         }
       },

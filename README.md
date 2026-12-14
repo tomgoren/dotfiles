@@ -16,6 +16,9 @@ This repo uses `chezmoi` as the distribution mechanism. The source state is in `
 - `~/.config/opencode/opencode.jsonc`
 - `~/.config/opencode/opencode.pro.jsonc`
 - `~/.config/opencode/cli.json`
+- `~/.config/opencode/opencode-config-review.md`
+- `~/.config/opencode/commands/opencode-review.md`
+- `~/.config/mise/config.toml`
 - `~/.local/bin/opencode-mode`
 - `~/.config/zsh/functions/extra_shell_functions.zsh`
 - `~/.config/zsh/git_identity.zsh` (generated from profile data)
@@ -175,9 +178,8 @@ declares all three under `data.secretEnvByProfile.work`. A value that starts
 with `sh:` runs as a command instead of `op read`, for a secret that is not an
 item field. Sign in to the OAuth MCP servers once with `opencode mcp auth`.
 
-Both profiles use GPT-6 Astra for coding, GPT-6.1 Sol for planning and review, and GPT-6 Luna for exploration and session maintenance.
-Pro uses GPT-6.1 Terra for general tasks and drafts, with medium and low reasoning effort respectively.
-Fallback uses Sol for general tasks and Luna for drafts. OpenCode's catalog does not yet list Terra (checked October 28, 2026).
+Pro uses GPT-6 Astra for coding, GPT-6.1 Sol for planning and review, GPT-6 Luna for exploration and session maintenance, and GPT-6.1 Terra for general tasks and drafts, with medium and low reasoning effort respectively.
+Fallback routes through OpenRouter and uses the open-weight models recommended in engdocs: DeepSeek V4.1 Flash for coding, Kimi K3 for planning and review, and GLM 5.3 Flash for exploration and session maintenance.
 
 Model choices follow the [available catalog](https://opencode.ai/v2/docs/models) and [Terra release guidance](https://openai.com/index/introducing-gpt-6-1-terra).
 Existing sessions retain their selected model. Use `/models` to change it.
