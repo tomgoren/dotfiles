@@ -6,3 +6,11 @@ rust = { version = "stable", profile = "default", components = ["rust-src", "rus
 [settings]
 
 idiomatic_version_file_enable_tools = ["rust"]
+
+[tasks."opencode:review"]
+description = "Review the OpenCode config: version, model routing, MCP servers, schema drift, skill pins"
+run = '''
+mkdir -p "$HOME/.local/state/opencode/reviews"
+opencode run --archived "$(cat "$HOME/.config/opencode/opencode-config-review.md")" \
+  | tee "$HOME/.local/state/opencode/reviews/$(date +%F).md"
+'''
