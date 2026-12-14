@@ -51,7 +51,7 @@
 {{ else -}}
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openrouter/deepseek/deepseek-v4.1-flash",
+  "model": "openrouter/~deepseek/deepseek-flash-latest",
   "default_agent": "build",
   "providers": {
     "openrouter": {
@@ -91,33 +91,33 @@
   },
   "agents": {
     "build": {
-      "model": "openrouter/deepseek/deepseek-v4.1-flash",
+      "model": "openrouter/~deepseek/deepseek-flash-latest",
       "steps": 50
     },
     "plan": {
-      "model": "openrouter/moonshotai/kimi-k3",
+      "model": "openrouter/~moonshotai/kimi-latest",
       "steps": 30
     },
     "general": {
-      "model": "openrouter/moonshotai/kimi-k3"
+      "model": "openrouter/~moonshotai/kimi-latest"
     },
     "explore": {
-      "model": "openrouter/z-ai/glm-5.3-flash",
+      "model": "openrouter/~z-ai/glm-flash-latest",
       "steps": 20
     },
     "compaction": {
-      "model": "openrouter/z-ai/glm-5.3-flash"
+      "model": "openrouter/~z-ai/glm-flash-latest"
     },
     "title": {
-      "model": "openrouter/z-ai/glm-5.3-flash"
+      "model": "openrouter/~z-ai/glm-flash-latest"
     },
     "summary": {
-      "model": "openrouter/z-ai/glm-5.3-flash"
+      "model": "openrouter/~z-ai/glm-flash-latest"
     },
     "draft": {
       "description": "Quick prototyping and boilerplate with a low-cost model. Use for initial scaffolding, simple utilities, or first drafts before final implementation.",
       "mode": "subagent",
-      "model": "openrouter/z-ai/glm-5.3-flash",
+      "model": "openrouter/~z-ai/glm-flash-latest",
       "permissions": [
         { "action": "shell", "resource": "*", "effect": "deny" }
       ],
@@ -126,7 +126,7 @@
     "review": {
       "description": "Reviews code with read-only access. Use for security audits, performance analysis, or an independent quality check.",
       "mode": "subagent",
-      "model": "openrouter/moonshotai/kimi-k3",
+      "model": "openrouter/~moonshotai/kimi-latest",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" }
