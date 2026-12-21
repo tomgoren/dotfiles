@@ -183,3 +183,9 @@ Fallback routes through OpenRouter and uses the open-weight models recommended i
 
 Model choices follow the [available catalog](https://opencode.ai/v2/docs/models) and [Terra release guidance](https://openai.com/index/introducing-gpt-6-1-terra).
 Existing sessions retain their selected model. Use `/models` to change it.
+
+Run `/opencode-review` to check for model updates and other configuration changes.
+Chezmoi selects the checklist for the machine's profile. Personal reviews cover
+both Pro and fallback, including model availability, reasoning variants, and pricing.
+Work reviews use the OpenRouter catalog and engdocs recommendations.
+The command proposes source diffs and asks before applying them.

@@ -1,0 +1,26 @@
+# OpenCode configuration review
+
+Report findings and propose diffs only. Do not edit, apply, or push anything. Ask before any write.
+
+Work through these checks and short-circuit any that fail:
+
+1. Version. Compare the installed version (opencode --version) with the latest release (brew info anomalyco/tap/opencode-v2, and the GitHub releases page). Flag a newer version.
+{{ if eq (default "personal" .profile) "personal" -}}
+2. Models. Read both ~/.config/opencode/opencode.pro.jsonc (Pro, OpenAI-only) and ~/.config/opencode/opencode.jsonc (fallback, OpenCode catalog). Run opencode-mode status and inspect OPENCODE_CONFIG to identify the active config. Review both configs even when one is inactive.
+   - Check the current OpenCode model catalog and official provider documentation for available model IDs, reasoning variants, retirements, and replacements. Verify availability for each config's provider rather than assuming IDs work across providers.
+   - Review the default model and every agent override. Prefer capable coding, planning, and review models, with cheaper or faster models for exploration, drafts, and session maintenance.
+   - Check Pro choices against the connected OpenAI account's available models and supported reasoning variants. Check fallback choices against the OpenCode catalog and published pricing.
+   - Propose model and variant changes with evidence and cost or latency tradeoffs. Keep Pro OpenAI-only and fallback on its configured provider. Report any availability checks you could not complete.
+3. MCP servers. Run opencode mcp list. Check configured servers against their official documentation for deprecated endpoints or newer URLs. Flag anything that needs re-authentication.
+{{ else -}}
+2. Models. Read the model routing in ~/.config/opencode/opencode.jsonc. Check the OpenRouter catalog for new cheap or utility models and for retired ids. Re-read ~/workspace/internal-docs/vendor/retool_development/docs/basics/open-weight-ai-models.mdx (pull ~/workspace/internal-docs first) for the recommended list.
+3. MCP servers. Run opencode mcp list. For each server in the config, check the engdocs approved-MCP list for a deprecated endpoint, a newer URL, or a better alternative. Flag anything that needs re-authentication.
+{{ end -}}
+4. Schema drift. Diff the config against <https://opencode.ai/docs/> and the published schema at <https://opencode.ai/config.json>. Flag deprecated or renamed fields.
+5. Skill pins. Check the no-slop and gh-stack pins in ~/dev/dotfiles/chezmoi/.chezmoiexternal.toml.tmpl against their upstream repos.
+
+{{ if eq (default "personal" .profile) "personal" -}}
+Return one bullet per finding with evidence and a proposed diff for the chezmoi source templates in ~/dev/dotfiles. Change only the personal branch of opencode.jsonc.tmpl and the Pro template when proposing model updates. State clearly when you recommend no changes.
+{{ else -}}
+Then return a short report: one bullet per finding, each with the evidence and a proposed diff for ~/dev/dotfiles or ~/dev/workstation. State clearly when nothing changed.
+{{ end -}}
