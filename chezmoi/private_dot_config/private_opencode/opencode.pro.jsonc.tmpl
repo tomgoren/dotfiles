@@ -1,17 +1,17 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "openai/gpt-6-astra",
+  "model": "openai/gpt-6.3-astra",
   "policies": [
     { "action": "provider.use", "resource": "*", "effect": "deny" },
     { "action": "provider.use", "resource": "openai", "effect": "allow" }
   ],
   "agents": {
     "build": {
-      "model": "openai/gpt-6-astra#medium",
+      "model": "openai/gpt-6.3-astra#medium",
       "steps": 50
     },
     "plan": {
-      "model": "openai/gpt-6.1-sol#high",
+      "model": "openai/gpt-6.2-sol#high",
       "steps": 30
     },
     "general": {
@@ -42,7 +42,7 @@
     "review": {
       "description": "Reviews code with read-only access. Use for security audits, performance analysis, or an independent quality check.",
       "mode": "subagent",
-      "model": "openai/gpt-6.1-sol#high",
+      "model": "openai/gpt-6.2-sol#high",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" }

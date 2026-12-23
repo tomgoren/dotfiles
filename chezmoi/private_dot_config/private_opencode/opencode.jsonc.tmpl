@@ -1,18 +1,18 @@
 {{ if eq (default "personal" .profile) "personal" -}}
 {
   "$schema": "https://opencode.ai/config.json",
-  "model": "opencode/gpt-6-astra",
+  "model": "opencode/gpt-6.3-astra",
   "agents": {
     "build": {
-      "model": "opencode/gpt-6-astra",
+      "model": "opencode/gpt-6.3-astra",
       "steps": 50
     },
     "plan": {
-      "model": "opencode/gpt-6.1-sol",
+      "model": "opencode/gpt-6.2-sol",
       "steps": 30
     },
     "general": {
-      "model": "opencode/gpt-6.1-sol"
+      "model": "opencode/gpt-6.2-sol"
     },
     "explore": {
       "model": "opencode/gpt-6-luna",
@@ -39,7 +39,7 @@
     "review": {
       "description": "Reviews code with read-only access. Use for security audits, performance analysis, or an independent quality check.",
       "mode": "subagent",
-      "model": "opencode/gpt-6.1-sol",
+      "model": "opencode/gpt-6.2-sol",
       "permissions": [
         { "action": "edit", "resource": "*", "effect": "deny" },
         { "action": "shell", "resource": "*", "effect": "deny" }
